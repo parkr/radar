@@ -96,6 +96,10 @@ func main() {
 		debug,              // Whether in debug mode
 		radarGeneratedChan, // Act on radar generation
 	)
+	emailHandler.WebhookSigningKey = os.Getenv("MG_WEBHOOK_SIGNING_KEY")
+	if emailHandler.WebhookSigningKey == "" {
+		radar.Println("MG_WEBHOOK_SIGNING_KEY is not set: accepting emails without checking that they come from Mailgun")
+	}
 	mux.Handle("/emails", emailHandler)
 	mux.Handle("/email", emailHandler)
 
