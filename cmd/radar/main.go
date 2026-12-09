@@ -66,7 +66,7 @@ func main() {
 	var binding string
 	flag.StringVar(&binding, "http", ":8291", "The IP/PORT to bind this server to.")
 	var debug bool
-	flag.BoolVar(&debug, "debug", os.Getenv("DEBUG") == "", "Whether to print debugging messages.")
+	flag.BoolVar(&debug, "debug", os.Getenv("DEBUG") != "", "Whether to print debugging messages.")
 	var hourToGenerateRadar string
 	flag.StringVar(&hourToGenerateRadar, "hour", "03", "Hour of day (01-23) to generate the radar message.")
 	var feedConfigPath string
