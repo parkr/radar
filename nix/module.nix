@@ -116,6 +116,9 @@ in
         - `GITHUB_ACCESS_TOKEN`: a token that can open issues on `repo`
         - `MG_API_KEY` and `MG_PUBLIC_API_KEY`: the Mailgun keys
         - `MG_FROM_EMAIL` (optional): the address replies come from
+        - `MG_WEBHOOK_SIGNING_KEY` (optional, recommended): Mailgun's HTTP webhook
+          signing key. Without it, anyone who can reach `/emails` and knows an
+          allowed sender's address can add items.
       '';
     };
 

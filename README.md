@@ -20,6 +20,8 @@ Use of the Docker image is recommended. [Check the tags](https://hub.docker.com/
 
 The `MG_` environment variables allows this server to reply to each incoming email via [Mailgun](https://mailgun.com). Other providers are not supported, but could be with very few modifications.
 
+Set `MG_WEBHOOK_SIGNING_KEY` to your Mailgun account's HTTP webhook signing key to reject requests to `/emails` that Mailgun didn't sign. Without it, anyone who can reach the server and knows an allowed sender's address can add items.
+
 The only required parameters are: `RADAR_ALLOWED_SENDERS`, `RADAR_REPO`, and `GITHUB_ACCESS_TOKEN`. All others are optional.
 
 The `-http` command line argument provides the bind address. Make sure you update `RADAR_HEALTHCHECK_URL` to match if you modify this.

@@ -45,6 +45,11 @@ type EmailHandler struct {
 	CreateQueue chan createRequest
 
 	RadarCreatedChan chan bool
+
+	// Mailgun's HTTP webhook signing key. When set, requests Mailgun didn't sign
+	// are rejected; otherwise anyone who knows an allowed sender's address can
+	// add items.
+	WebhookSigningKey string
 }
 
 type createRequest struct {
@@ -98,6 +103,12 @@ func (h EmailHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if contentType := r.Header.Get("Content-Type"); contentType != "application/x-www-form-urlencoded" {
 		Println("don't know how to handle Content-Type:", contentType)
 		http.Error(w, "cannot process Content-Type: "+contentType, http.StatusBadRequest)
+		return
+	}
+
+	if h.WebhookSigningKey != "" && !verifyMailgunSignature(h.WebhookSigningKey, r) {
+		Println("rejected an email without a valid Mailgun signature")
+		http.Error(w, "invalid signature", http.StatusUnauthorized)
 		return
 	}
 
